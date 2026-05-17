@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotel.MainPage"
+             Title="App Hotel"
+             BackgroundColor="#F2F2F2">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="15">
+
+            <Image Source="hotel.png"
+                   HeightRequest="180"
+                   Aspect="AspectFill"/>
+
+            <Label Text="Reserva de Hotel"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#1E3A5F"/>
+
+            <Frame BackgroundColor="White"
+                   CornerRadius="15"
+                   Padding="20"
+                   HasShadow="True">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Nome do Cliente"/>
+                    <Entry x:Name="txtNome"
+                           Placeholder="Digite seu nome"/>
+
+                    <Label Text="Data da Reserva"/>
+                    <DatePicker x:Name="dtReserva"
+                                Format="dd/MM/yyyy"/>
+
+                    <Label Text="Quantidade de Hóspedes"/>
+                    <Stepper x:Name="stpHospedes"
+                             Minimum="1"
+                             Maximum="10"
+                             Increment="1"
+                             ValueChanged="Stepper_ValueChanged"/>
+
+                    <Label x:Name="lblHospedes"
+                           Text="Hóspedes: 1"
+                           FontAttributes="Bold"/>
+
+                    <Label Text="Tipo de Quarto"/>
+                    <Picker x:Name="pckQuarto"
+                            Title="Selecione um quarto">
+                        <Picker.Items>
+                            <x:String>Solteiro</x:String>
+                            <x:String>Casal</x:String>
+                            <x:String>Luxo</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Button Text="Reservar"
+                            BackgroundColor="#1E88E5"
+                            TextColor="White"
+                            CornerRadius="10"/>
+
+                    <Button Text="Sobre"
+                            Clicked="Sobre_Clicked"
+                            BackgroundColor="#43A047"
+                            TextColor="White"
+                            CornerRadius="10"/>
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
